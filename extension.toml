@@ -1,0 +1,49 @@
+[extension]
+id = "sage-ai"
+name = "Sage AI"
+description = "Local-first AI coding assistant — 200+ free models, no API key needed"
+version = "0.1.0"
+schema_version = 1
+authors = ["Sage Works AI <support@sageworksai.com>"]
+repository = "https://github.com/sageworksai/sage-zed"
+categories = ["AI", "Programming Languages"]
+
+[lib]
+kind = "slash_commands"
+
+[[slash_commands]]
+name = "sage"
+description = "Ask Sage a question about your code"
+requires_argument = true
+tooltip = "Usage: /sage <question>"
+
+[[slash_commands]]
+name = "sage-explain"
+description = "Explain the selected code"
+requires_argument = false
+
+[[slash_commands]]
+name = "sage-refactor"
+description = "Refactor the selected code"
+requires_argument = false
+
+[[slash_commands]]
+name = "sage-tests"
+description = "Generate tests for the current file"
+requires_argument = false
+
+[[slash_commands]]
+name = "sage-run"
+description = "Run a full agentic task"
+requires_argument = true
+tooltip = "Usage: /sage-run <task description>"
+
+[[slash_commands]]
+name = "sage-commit"
+description = "Generate a commit message from staged diff"
+requires_argument = false
+
+[[slash_commands]]
+name = "sage-models"
+description = "List available Sage models"
+requires_argument = false
