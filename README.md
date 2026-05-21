@@ -1,0 +1,44 @@
+# Sage AI — Zed Extension
+
+Local-first AI coding assistant for Zed. Written in Rust/WASM — the only architecture Zed supports.
+
+## Install
+
+Search **"Sage AI"** in Zed Extensions (`Cmd+Shift+X`).
+
+Or add to `~/.config/zed/settings.json`:
+```json
+{ "extensions": ["sage-ai"] }
+```
+
+## Build from source
+
+```bash
+# Install Rust
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# Add WASM target
+rustup target add wasm32-wasip1
+
+# Build
+cd ai-platform/integrations/zed
+cargo build --target wasm32-wasip1 --release
+```
+
+## Requires
+
+```bash
+pip install sage-ai-cli && sage login
+```
+
+## Slash Commands
+
+| Command | Description |
+|---|---|
+| `/sage <question>` | Ask Sage anything |
+| `/sage-explain [file]` | Explain code |
+| `/sage-refactor` | Refactor selection |
+| `/sage-tests [file]` | Generate unit tests |
+| `/sage-run <task>` | Run agentic task |
+| `/sage-commit` | Generate commit message |
+| `/sage-models` | List/switch models |
