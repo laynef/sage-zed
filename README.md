@@ -4,45 +4,61 @@
 
 # Local Keep AI — Zed Extension
 
-Local-first AI coding assistant for Zed. Written in Rust/WASM — the only architecture Zed supports.
+Local-first AI coding assistant for Zed — 1,000+ free models, no API key
+needed for local models.
+
+This extension provides a **context server (MCP)** for Zed's Agent Panel: it
+launches `lk mcp` from the Local Keep AI CLI and exposes Local Keep AI as
+tools the agent can call.
+
+## Requires
+
+The [Local Keep AI CLI](https://localkeep.ai) (v1.21.45 or later):
+
+```bash
+pip install local-keep-ai-cli
+lk login
+```
 
 ## Install
 
-Search **"Local Keep AI"** in Zed Extensions (`Cmd+Shift+X`).
+Search **"Local Keep AI"** in Zed Extensions (`zed: extensions`), then enable
+the **Local Keep AI** context server in the Agent Panel settings.
 
-Or add to `~/.config/zed/settings.json`:
+If `lk` is not on Zed's PATH, point the extension at the binary in your Zed
+`settings.json`:
+
 ```json
-{ "extensions": ["local-keep-ai"] }
+{
+  "context_servers": {
+    "local-keep-ai": {
+      "settings": {
+        "path": "/absolute/path/to/lk"
+      }
+    }
+  }
+}
 ```
+
+## Tools
+
+| Tool | Description |
+|---|---|
+| `ask` | Ask Local Keep AI a question or one-shot coding task |
+| `list_models` | List the model IDs available on this machine |
+
+The server runs against your configured model — cloud, Ollama, OpenRouter, or
+local GGUF — and never requires an API key for local models.
 
 ## Build from source
 
 ```bash
-# Install Rust
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-# Add WASM target
-rustup target add wasm32-wasip1
-
-# Build
-cd ai-platform/integrations/zed
-cargo build --target wasm32-wasip1 --release
+rustup target add wasm32-wasip2
+cargo build --target wasm32-wasip2 --release
 ```
 
-## Requires
+Install it as a dev extension via `zed: install dev extension`.
 
-```bash
-pip install local-keep-ai-cli && sage login
-```
+## License
 
-## Slash Commands
-
-| Command | Description |
-|---|---|
-| `/sage <question>` | Ask Local Keep AI anything |
-| `/lk-explain [file]` | Explain code |
-| `/sage-refactor` | Refactor selection |
-| `/sage-tests [file]` | Generate unit tests |
-| `/sage-run <task>` | Run agentic task |
-| `/sage-commit` | Generate commit message |
-| `/sage-models` | List/switch models |
+MIT
