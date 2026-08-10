@@ -1,4 +1,3 @@
-[extension]
 id = "local-keep-ai"
 name = "Local Keep AI"
 description = "Local-first AI coding assistant — 1,000+ free models, no API key needed"
@@ -6,44 +5,31 @@ version = "1.0.0"
 schema_version = 1
 authors = ["Local Keep AI <info@localkeep.ai>"]
 repository = "https://github.com/laynef/localkeep-zed"
-categories = ["AI", "Programming Languages"]
 
-[lib]
-kind = "slash_commands"
-
-[[slash_commands]]
-name = "lk"
+[slash_commands.lk]
 description = "Ask Local Keep AI a question about your code"
 requires_argument = true
-tooltip = "Usage: /lk <question>"
 
-[[slash_commands]]
-name = "lk-explain"
+[slash_commands.lk-explain]
 description = "Explain the selected code"
 requires_argument = false
 
-[[slash_commands]]
-name = "lk-refactor"
+[slash_commands.lk-refactor]
 description = "Refactor the selected code"
 requires_argument = false
 
-[[slash_commands]]
-name = "lk-tests"
+[slash_commands.lk-tests]
 description = "Generate tests for the current file"
 requires_argument = false
 
-[[slash_commands]]
-name = "lk-run"
+[slash_commands.lk-run]
 description = "Run a full agentic task"
 requires_argument = true
-tooltip = "Usage: /lk-run <task description>"
 
-[[slash_commands]]
-name = "lk-commit"
+[slash_commands.lk-commit]
 description = "Generate a commit message from staged diff"
 requires_argument = false
 
-[[slash_commands]]
-name = "lk-models"
+[slash_commands.lk-models]
 description = "List available Local Keep AI models"
 requires_argument = false
