@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/laynef/localkeep-cursor/main/media/lk-logo.png" width="96" alt="Local Keep AI" />
+</p>
+
 # Local Keep AI — Zed Extension
 
 Local-first AI coding assistant for Zed. Written in Rust/WASM — the only architecture Zed supports.
