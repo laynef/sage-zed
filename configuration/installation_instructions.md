@@ -14,4 +14,17 @@ Local-first AI coding assistant — 1,000+ free models, no API key needed for lo
    lk login
    ```
 
-That's it — the context server runs `lk mcp` and exposes Local Keep AI tools (ask, model listing) to Zed's Agent Panel. If `lk` is not on Zed's PATH, set `path` in the settings below to the binary's absolute location.
+The context server runs `lk mcp`, exposing Local Keep AI tools (ask, model listing) to the Agent Panel. If `lk` lives somewhere Zed's environment does not reach, point the server at it in your Zed `settings.json`:
+
+```json
+{
+  "context_servers": {
+    "mcp-server-local-keep-ai": {
+      "command": {
+        "path": "/absolute/path/to/lk",
+        "arguments": ["mcp"]
+      }
+    }
+  }
+}
+```
