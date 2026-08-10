@@ -1,7 +1,7 @@
 [extension]
 id = "local-keep-ai"
 name = "Local Keep AI"
-description = "Local-first AI coding assistant — 200+ free models, no API key needed"
+description = "Local-first AI coding assistant — 1,000+ free models, no API key needed"
 version = "1.0.0"
 schema_version = 1
 authors = ["Local Keep AI <info@localkeep.ai>"]
