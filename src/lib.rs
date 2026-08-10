@@ -1,12 +1,18 @@
 use zed_extension_api::{
-    self as zed, Command, SlashCommand, SlashCommandArgumentCompletion, SlashCommandOutput,
+    self as zed, SlashCommand, SlashCommandArgumentCompletion, SlashCommandOutput,
     SlashCommandOutputSection, Worktree,
 };
 
 struct SageExtension;
 
 const SAGE_CANDIDATES: &[&str] = &[
-    "sage",
+    "lk",
+    // `lk` is THE Local Keep AI command; `sage` stays as the CLI's own
+    // compatibility alias for older installs.
+    "~/.local/bin/lk",
+    "~/.pyenv/shims/lk",
+    "/opt/homebrew/bin/lk",
+    "/usr/local/bin/lk",
     "~/.local/bin/sage",
     "~/.pyenv/shims/sage",
     "/opt/homebrew/bin/sage",
@@ -28,7 +34,7 @@ impl SageExtension {
             }
         }
         // Try which/where
-        if let Ok(output) = std::process::Command::new("which").arg("sage").output() {
+        if let Ok(output) = std::process::Command::new("which").arg("lk").output() {
             let path = String::from_utf8_lossy(&output.stdout).trim().to_string();
             if !path.is_empty() && std::path::Path::new(&path).exists() {
                 return Some(path);
@@ -39,7 +45,7 @@ impl SageExtension {
 
     fn run_sage(&self, args: &[&str], cwd: Option<&str>) -> Result<String, String> {
         let binary = self.find_sage().ok_or_else(|| {
-            "sage not found. Install: pip install sage-ai-cli && sage login".to_string()
+            "lk not found. Install: pip install local-keep-ai-cli && lk login".to_string()
         })?;
 
         let mut cmd = std::process::Command::new(&binary);
@@ -84,7 +90,7 @@ impl zed::Extension for SageExtension {
         command: SlashCommand,
         _args: Vec<String>,
     ) -> Result<Vec<SlashCommandArgumentCompletion>, String> {
-        if command.name == "sage-models" {
+        if command.name == "lk-models" {
             // Offer model completions by running sage models
             if let Ok(output) = self.run_sage(&["models", "--all"], None) {
                 let models: Vec<SlashCommandArgumentCompletion> = output
@@ -118,7 +124,7 @@ impl zed::Extension for SageExtension {
         let cwd_ref = cwd.as_deref();
 
         let (text, label) = match command.name.as_str() {
-            "sage" => {
+            "lk" => {
                 let question = args.join(" ");
                 if question.is_empty() {
                     return Err("Usage: /sage <question>".to_string());
@@ -127,7 +133,7 @@ impl zed::Extension for SageExtension {
                 (out, format!("sage: {}", &question[..question.len().min(50)]))
             }
 
-            "sage-explain" => {
+            "lk-explain" => {
                 let file = args.get(0).cloned().unwrap_or_default();
                 let out = if !file.is_empty() {
                     self.run_sage(&["ask", "--model", &model, "--file", &file, "Explain this code."], cwd_ref)?
@@ -137,7 +143,7 @@ impl zed::Extension for SageExtension {
                 (out, "sage: explain".to_string())
             }
 
-            "sage-refactor" => {
+            "lk-refactor" => {
                 let task = args.join(" ");
                 let prompt = if task.is_empty() {
                     "Refactor this code for clarity and best practices.".to_string()
@@ -148,7 +154,7 @@ impl zed::Extension for SageExtension {
                 (out, "sage: refactor".to_string())
             }
 
-            "sage-tests" => {
+            "lk-tests" => {
                 let file = args.get(0).cloned().unwrap_or_default();
                 let out = if !file.is_empty() {
                     self.run_sage(
@@ -166,10 +172,10 @@ impl zed::Extension for SageExtension {
                 (out, "sage: generate tests".to_string())
             }
 
-            "sage-run" => {
+            "lk-run" => {
                 let task = args.join(" ");
                 if task.is_empty() {
-                    return Err("Usage: /sage-run <task description>".to_string());
+                    return Err("Usage: /lk-run <task description>".to_string());
                 }
                 let out = self.run_sage(
                     &["run", "--model", &model, "--quiet", "--prompt", &task],
@@ -178,7 +184,7 @@ impl zed::Extension for SageExtension {
                 (out, format!("sage run: {}", &task[..task.len().min(50)]))
             }
 
-            "sage-commit" => {
+            "lk-commit" => {
                 let diff_output = std::process::Command::new("git")
                     .args(&["diff", "--staged"])
                     .current_dir(cwd_ref.unwrap_or("."))
@@ -198,7 +204,7 @@ impl zed::Extension for SageExtension {
                 (out, "sage: commit message".to_string())
             }
 
-            "sage-models" => {
+            "lk-models" => {
                 let out = self.run_sage(&["models", "--all"], cwd_ref)?;
                 let current = self.read_default_model();
                 (

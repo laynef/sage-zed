@@ -1,49 +1,49 @@
 [extension]
-id = "sage-ai"
-name = "Sage AI"
+id = "local-keep-ai"
+name = "Local Keep AI"
 description = "Local-first AI coding assistant — 200+ free models, no API key needed"
-version = "0.1.0"
+version = "1.0.0"
 schema_version = 1
-authors = ["Sage Works AI <support@sageworksai.com>"]
-repository = "https://github.com/sageworksai/sage-zed"
+authors = ["Local Keep AI <info@localkeep.ai>"]
+repository = "https://github.com/laynef/localkeep-zed"
 categories = ["AI", "Programming Languages"]
 
 [lib]
 kind = "slash_commands"
 
 [[slash_commands]]
-name = "sage"
-description = "Ask Sage a question about your code"
+name = "lk"
+description = "Ask Local Keep AI a question about your code"
 requires_argument = true
-tooltip = "Usage: /sage <question>"
+tooltip = "Usage: /lk <question>"
 
 [[slash_commands]]
-name = "sage-explain"
+name = "lk-explain"
 description = "Explain the selected code"
 requires_argument = false
 
 [[slash_commands]]
-name = "sage-refactor"
+name = "lk-refactor"
 description = "Refactor the selected code"
 requires_argument = false
 
 [[slash_commands]]
-name = "sage-tests"
+name = "lk-tests"
 description = "Generate tests for the current file"
 requires_argument = false
 
 [[slash_commands]]
-name = "sage-run"
+name = "lk-run"
 description = "Run a full agentic task"
 requires_argument = true
-tooltip = "Usage: /sage-run <task description>"
+tooltip = "Usage: /lk-run <task description>"
 
 [[slash_commands]]
-name = "sage-commit"
+name = "lk-commit"
 description = "Generate a commit message from staged diff"
 requires_argument = false
 
 [[slash_commands]]
-name = "sage-models"
-description = "List available Sage models"
+name = "lk-models"
+description = "List available Local Keep AI models"
 requires_argument = false
