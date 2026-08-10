@@ -1,0 +1,4 @@
+{
+  /// Path to the Local Keep AI CLI binary. Leave as "lk" to resolve from PATH.
+  "path": "lk"
+}

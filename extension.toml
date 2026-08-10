@@ -1,35 +1,10 @@
 id = "local-keep-ai"
 name = "Local Keep AI"
 description = "Local-first AI coding assistant — 1,000+ free models, no API key needed"
-version = "1.0.0"
+version = "1.1.0"
 schema_version = 1
 authors = ["Local Keep AI <info@localkeep.ai>"]
 repository = "https://github.com/laynef/localkeep-zed"
 
-[slash_commands.lk]
-description = "Ask Local Keep AI a question about your code"
-requires_argument = true
-
-[slash_commands.lk-explain]
-description = "Explain the selected code"
-requires_argument = false
-
-[slash_commands.lk-refactor]
-description = "Refactor the selected code"
-requires_argument = false
-
-[slash_commands.lk-tests]
-description = "Generate tests for the current file"
-requires_argument = false
-
-[slash_commands.lk-run]
-description = "Run a full agentic task"
-requires_argument = true
-
-[slash_commands.lk-commit]
-description = "Generate a commit message from staged diff"
-requires_argument = false
-
-[slash_commands.lk-models]
-description = "List available Local Keep AI models"
-requires_argument = false
+[context_servers.local-keep-ai]
+name = "Local Keep AI"
