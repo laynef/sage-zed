@@ -1,10 +1,10 @@
-id = "local-keep-ai"
+id = "mcp-server-local-keep-ai"
 name = "Local Keep AI"
 description = "Local-first AI coding assistant — 1,000+ free models, no API key needed"
-version = "1.1.0"
+version = "1.2.0"
 schema_version = 1
 authors = ["Local Keep AI <info@localkeep.ai>"]
 repository = "https://github.com/laynef/localkeep-zed"
 
-[context_servers.local-keep-ai]
+[context_servers.mcp-server-local-keep-ai]
 name = "Local Keep AI"

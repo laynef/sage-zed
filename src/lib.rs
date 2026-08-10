@@ -26,7 +26,7 @@ impl zed::Extension for LocalKeepAiExtension {
         _context_server_id: &ContextServerId,
         project: &Project,
     ) -> Result<Command> {
-        let settings = ContextServerSettings::for_project("local-keep-ai", project)
+        let settings = ContextServerSettings::for_project("mcp-server-local-keep-ai", project)
             .ok()
             .and_then(|settings| settings.settings)
             .and_then(|value| serde_json::from_value::<LocalKeepAiSettings>(value).ok())

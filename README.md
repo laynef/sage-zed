@@ -31,7 +31,7 @@ If `lk` is not on Zed's PATH, point the extension at the binary in your Zed
 ```json
 {
   "context_servers": {
-    "local-keep-ai": {
+    "mcp-server-local-keep-ai": {
       "settings": {
         "path": "/absolute/path/to/lk"
       }
