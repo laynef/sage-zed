@@ -1,18 +1,6 @@
-use schemars::JsonSchema;
-use serde::Deserialize;
-use zed::settings::ContextServerSettings;
 use zed_extension_api::{
     self as zed, serde_json, Command, ContextServerConfiguration, ContextServerId, Project, Result,
 };
-
-/// Settings are optional: with none configured, the extension launches `lk mcp`
-/// and lets Zed's shell environment resolve `lk` from PATH. `path` overrides
-/// the binary location for installs outside PATH (pyenv, custom venvs).
-#[derive(Debug, Default, Deserialize, JsonSchema)]
-struct LocalKeepAiSettings {
-    /// Path to the Local Keep AI CLI binary (defaults to `lk` on PATH).
-    path: Option<String>,
-}
 
 struct LocalKeepAiExtension;
 
@@ -24,18 +12,21 @@ impl zed::Extension for LocalKeepAiExtension {
     fn context_server_command(
         &mut self,
         _context_server_id: &ContextServerId,
-        project: &Project,
+        _project: &Project,
     ) -> Result<Command> {
-        let settings = ContextServerSettings::for_project("mcp-server-local-keep-ai", project)
-            .ok()
-            .and_then(|settings| settings.settings)
-            .and_then(|value| serde_json::from_value::<LocalKeepAiSettings>(value).ok())
-            .unwrap_or_default();
-
+        // `lk` is resolved against the user's shell environment by Zed when it
+        // spawns the command. Custom install locations are covered by Zed's
+        // built-in `context_servers.<id>.command` setting, so the extension
+        // carries no path configuration of its own.
+        //
+        // zed_extension_api 0.7.0 gives this hook a `Project` (worktree ids
+        // only) and no worktree resolver, so `Worktree::which` cannot be used
+        // here to pre-verify the binary; installation guidance is surfaced via
+        // `context_server_configuration` below instead.
         Ok(Command {
-            command: settings.path.unwrap_or_else(|| "lk".to_string()),
+            command: "lk".to_string(),
             args: vec!["mcp".to_string()],
-            env: vec![("NO_COLOR".to_string(), "1".to_string())],
+            env: vec![],
         })
     }
 
@@ -46,13 +37,12 @@ impl zed::Extension for LocalKeepAiExtension {
     ) -> Result<Option<ContextServerConfiguration>> {
         let installation_instructions =
             include_str!("../configuration/installation_instructions.md").to_string();
-        let default_settings = include_str!("../configuration/default_settings.jsonc").to_string();
-        let settings_schema = serde_json::to_string(&schemars::schema_for!(LocalKeepAiSettings))
-            .map_err(|e| e.to_string())?;
+        let settings_schema =
+            serde_json::json!({"type": "object", "properties": {}}).to_string();
 
         Ok(Some(ContextServerConfiguration {
             installation_instructions,
-            default_settings,
+            default_settings: "{}".to_string(),
             settings_schema,
         }))
     }

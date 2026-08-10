@@ -25,15 +25,17 @@ lk login
 Search **"Local Keep AI"** in Zed Extensions (`zed: extensions`), then enable
 the **Local Keep AI** context server in the Agent Panel settings.
 
-If `lk` is not on Zed's PATH, point the extension at the binary in your Zed
-`settings.json`:
+`lk` is resolved from your shell environment. If it lives somewhere Zed's PATH
+does not reach, use Zed's built-in command override in `settings.json`:
 
 ```json
 {
   "context_servers": {
     "mcp-server-local-keep-ai": {
-      "settings": {
-        "path": "/absolute/path/to/lk"
+      "source": "custom",
+      "command": {
+        "path": "/absolute/path/to/lk",
+        "args": ["mcp"]
       }
     }
   }
