@@ -22,8 +22,17 @@ lk login
 
 ## Install
 
-Search **"Local Keep AI"** in Zed Extensions (`zed: extensions`), then enable
-the **Local Keep AI** context server in the Agent Panel settings.
+Submitted to the Zed extension registry and awaiting review
+([zed-industries/extensions#7170](https://github.com/zed-industries/extensions/pull/7170)).
+Once merged: search **"Local Keep AI"** in Zed Extensions (`zed: extensions`),
+then enable the **Local Keep AI** context server in the Agent Panel settings.
+
+Until then, install it as a dev extension — clone this repo, open
+`zed: install dev extension` from the command palette, and pick the clone:
+
+```bash
+git clone https://github.com/laynef/localkeep-zed
+```
 
 `lk` is resolved from your shell environment. If it lives somewhere Zed's PATH
 does not reach, set the server's `command` in your Zed `settings.json` — the
